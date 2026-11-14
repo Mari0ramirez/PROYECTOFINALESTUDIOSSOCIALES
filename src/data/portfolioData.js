@@ -25,7 +25,7 @@ export const areas = [
 
 export const sections = [
   { id: 1, title: 'Portada', area: 'inicio', state: 'Presentada', detail: 'Presento mi identidad académica, mi lema docente y una fotografía de perfil provisional.' },
-  { id: 2, title: 'Presentación personal y profesional', area: 'inicio', state: 'Presentada', detail: 'Presento mis intereses en asesoría educativa, diseño de recursos digitales y formación continua.' },
+  { id: 2, title: 'Presentación personal y profesional', area: 'inicio', state: 'Presentada', detail: 'Comparto mi trayectoria académica, las expectativas con las que inicié la práctica y mis intereses profesionales.' },
   { id: 3, title: 'Objetivos de la práctica docente', area: 'inicio', state: 'Documentada', detail: 'Expongo el objetivo general y tres objetivos específicos de mi práctica.' },
   { id: 4, title: 'Contexto educativo', area: 'contexto', state: 'Presentada', detail: 'Describo el centro, el grupo y los recursos a partir del diagnóstico grupal y mis observaciones.' },
   { id: 5, title: 'Planeación y organización', area: 'diagnostico', state: 'Documentada', detail: 'Presento el calendario y las actividades de mis siete visitas de práctica.' },
@@ -60,6 +60,13 @@ export const visitRecords = {
   7: `${import.meta.env.BASE_URL}documentos/registro-jornada-7.pdf`,
 };
 
+export const visitGuides = Object.fromEntries(
+  Array.from({ length: 7 }, (_, index) => {
+    const number = index + 1;
+    return [number, `${import.meta.env.BASE_URL}documentos/guias-observacion/guia-jornada-${number}.pdf`];
+  }),
+);
+
 export const visitActions = [
   { number: 1, focus: 'Conocer la dinámica del aula', action: 'Observé la orientación de la docente y el trabajo individual con una línea de tiempo sobre transformaciones políticas mundiales.', evidence: 'Mi registro de la jornada 1 y la guía de observación J1.' },
   { number: 2, focus: 'Acompañar la búsqueda de información', action: 'Observé la lectura y los ejercicios del libro de Estudios Sociales. Orienté búsquedas puntuales para que algunos estudiantes continuaran su trabajo.', evidence: 'Mi registro de la jornada 2 y la guía de observación J2.' },
@@ -78,7 +85,7 @@ export const diagnosticFindings = [
 
 export const sources = [
   { label: 'Consigna y rúbrica DDP1109', description: 'Estructura obligatoria y criterios de evaluación.' },
-  { label: 'Informe diagnóstico del equipo (2026)', description: 'Contexto, cuestionario, entrevistas y FODA; muestra de cinco participantes en los resultados citados.' },
+  { label: 'Informe diagnóstico y respuestas del cuestionario (2026)', description: 'Contexto, entrevistas y FODA del equipo. Contrasté los recuentos citados con las cinco respuestas originales del cuestionario.' },
   { label: 'Cuestionario y entrevistas del diagnóstico (2026)', description: 'Instrumentos de consulta al estudiantado, a la docente de Estudios Sociales y a coordinación. Presento versiones públicas sin respuestas y hallazgos agregados.' },
   { label: 'Registros individuales y guías J1–J7', description: 'Mis actividades y reflexiones durante las siete visitas.' },
   { label: 'Propuesta grupal La Canadá Aprende (2026)', description: 'Documento académico del equipo y sitio educativo para repasar contenidos de cuatro asignaturas.' },
