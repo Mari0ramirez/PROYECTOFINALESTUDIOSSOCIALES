@@ -24,7 +24,7 @@ export const areas = [
 ];
 
 export const sections = [
-  { id: 1, title: 'Portada', area: 'inicio', state: 'Presentada', detail: 'Presento mi identidad académica, mi lema docente y una fotografía de perfil provisional.' },
+  { id: 1, title: 'Portada', area: 'inicio', state: 'Presentada', detail: 'Presento mi identidad académica, mi lema docente y mi fotografía de perfil.' },
   { id: 2, title: 'Presentación personal y profesional', area: 'inicio', state: 'Presentada', detail: 'Comparto mi trayectoria académica, las expectativas con las que inicié la práctica y mis intereses profesionales.' },
   { id: 3, title: 'Objetivos de la práctica docente', area: 'inicio', state: 'Documentada', detail: 'Expongo el objetivo general y tres objetivos específicos de mi práctica.' },
   { id: 4, title: 'Contexto educativo', area: 'contexto', state: 'Presentada', detail: 'Describo el centro, el grupo y los recursos a partir del diagnóstico grupal y mis observaciones.' },
