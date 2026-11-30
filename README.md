@@ -1,41 +1,48 @@
-# Portafolio Digital de Práctica Docente · DDP1109
+# Defensa académica DDP1109
 
-Primera versión funcional del portafolio de Mario Elmer Ramírez Grande. Construida con React, Vite y Tailwind CSS, siguiendo la consigna y la rúbrica oficiales, con una adaptación visual de los diseños de Stitch compartidos por Mario.
+Experiencia web interactiva para presentar la propuesta de diseño instruccional sobre **Prevención y mitigación de riesgos ambientales en El Salvador**, desarrollada con React y Vite.
 
-## Ejecutar
+## Desarrollo local
+
+Requiere Node.js 20 o superior.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Para verificar la versión publicable:
+Vite muestra la dirección local al iniciar el servidor.
+
+## Contenido editable
+
+- `src/data/contenido.js`: textos de la propuesta, fases ADDIE, ruta, evaluación y enlaces a recursos.
+- `src/App.jsx`: secciones, navegación e interacciones.
+- `src/index.css`: estilos responsive y paleta visual.
+- `public/evidencias/`: imágenes reales de la vista pública del aula MoodleCloud. Las capturas internas se incorporarán cuando el equipo disponga de acceso autorizado.
+
+## GitHub Pages
+
+La base de Vite está configurada para el repositorio `Mari0ramirez/PROYECTOFINALESTUDIOSSOCIALES`.
+
+1. Sube los cambios a la rama `main`.
+2. En GitHub, abre **Settings → Pages** y selecciona **GitHub Actions** como fuente.
+3. El workflow `.github/workflows/deploy.yml` construye y publica el sitio en cada actualización de `main`.
+
+Para generar la versión de producción localmente:
 
 ```bash
 npm run build
-npm run preview
 ```
 
-Abre la ruta que imprime Vite. La configuración usa `base: '/ProyectoFinalDDP110926/'` para un proyecto de GitHub Pages publicado en `https://ramirex01.github.io/ProyectoFinalDDP110926/`. Si el nombre del repositorio cambia, actualiza `vite.config.js`.
+El resultado se guarda en `dist/`.
 
-## Publicar en GitHub Pages
+## Controles
 
-1. Usar el repositorio `ramirex01/ProyectoFinalDDP110926` y subir los cambios a `main`.
-2. En **Settings → Pages**, elegir **GitHub Actions** como fuente de publicación.
-3. El flujo `.github/workflows/deploy.yml` compila y publica `dist` tras cada envío a `main`.
-4. Revisar la URL pública y los permisos de cada evidencia antes de entregar el enlace en Moodle.
+- Menú lateral: navegar entre las partes de la defensa.
+- Modo presentación: botón superior o tecla `P`; `Esc` para salir.
+- En modo presentación, flechas `↑` y `↓` permiten recorrer las secciones.
+- En celular, el menú se abre con el botón de tres líneas.
 
-La primera publicación se realizó el 10 de octubre de 2026. El sitio anterior quedó conservado en la rama `respaldo-sitio-anterior-2026-10-10`.
+## Fuentes de contenido
 
-## Editar el contenido
-
-- `src/data/portfolioData.js`: identidad, seis áreas, 14 apartados, visitas y hallazgos agregados.
-- `src/pages/Pages.jsx`: textos y composición de las páginas.
-- `src/index.css`: estilos adaptados del sistema visual de Stitch.
-- `public/calendario-practicas-2026.png`: calendario compartido por Mario.
-
-Los apartados pendientes están rotulados. Las fuentes originales de campo **no se incluyen en la carpeta pública** porque pueden contener datos de terceros. La carpeta `legacy-site/` conserva la versión anterior del sitio para consulta. Las notas `NOTAS-ANALISIS-JORNADAS-1-4.md` registran diferencias que deben confirmarse antes de presentar afirmaciones más específicas.
-
-## Cobertura inicial
-
-Las cuatro pantallas pedidas son **Inicio**, **Explorador**, **Diagnóstico y planificación** y **Mi práctica docente**. Se incluyen también **Contexto**, **Reflexión y mejora** y **Recursos y anexos** para que los 14 apartados tengan una ruta navegable. Hay navegación móvil, filtros, pestañas y línea de tiempo. Los estados editoriales del explorador no representan calificaciones ni aprobación institucional.
+La secuencia sigue el brief académico del equipo y el contenido curricular compartido. Las imágenes del curso etiquetadas como reales se obtuvieron de su vista pública; el interior de MoodleCloud requiere clave de invitado. El proyecto no incluye métricas ni resultados estudiantiles inventados.
