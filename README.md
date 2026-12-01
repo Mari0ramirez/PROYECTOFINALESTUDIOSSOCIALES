@@ -39,8 +39,10 @@ El resultado se guarda en `dist/`.
 ## Controles
 
 - Menú lateral: navegar entre las partes de la defensa.
-- Modo presentación: botón superior o tecla `P`; `Esc` para salir.
-- En modo presentación, flechas `↑` y `↓` permiten recorrer las secciones.
+- Modo presentación: botón superior o tecla `P`; muestra una sección por diapositiva, con transición y barra de avance.
+- En modo presentación, usa los botones **Anterior** y **Siguiente**, o las flechas `←`, `→`, `↑` y `↓`; `PageUp` y `PageDown` también cambian de sección.
+- La barra fija mantiene el nombre de la sección actual, el progreso y la opción para salir. En secciones extensas, el contenido se desplaza dentro de la diapositiva.
+- Pulsa `Esc` o **Salir** para volver al recorrido normal.
 - En celular, el menú se abre con el botón de tres líneas.
 
 ## Fuentes de contenido
