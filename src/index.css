@@ -146,3 +146,8 @@
  .deck-exit span{display:none}
 }
 
+/* Keep the Moodle call to action legible despite the shared external-link style. */
+.out-link.button-primary,.out-link.button-primary:hover{color:#061926;font-size:11px;font-weight:800;text-decoration:none}
+.out-link.button-primary{box-shadow:0 6px 16px #32c8e82b}
+.out-link.button-primary:hover{background:#78def0;border-color:#78def0;box-shadow:0 8px 20px #32c8e850;transform:translateY(-2px)}
+
