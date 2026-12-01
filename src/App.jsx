@@ -41,5 +41,73 @@ function Resources(){return <section id="recursos" className="section section-an
 
 function Closing({setPresent}){return <section id="cierre" className="closing section-anchor"><div className="closing-image" style={{'--hero-image':`url("${import.meta.env.BASE_URL}images/hero-riesgos-ambientales.png")`}}/><div className="closing-content"><span className="eyebrow"><i/> 08 · CONCLUSIONES</span><h2>Conocer el riesgo<br/>también es <em>prepararnos.</em></h2><p>La propuesta conecta comprensión del territorio, decisiones de prevención y participación ciudadana en una ruta de aprendizaje activa e inclusiva.</p><div className="conclusions">{c.conclusiones.map((x,i)=><article key={x}><span>{String(i+1).padStart(2,'0')}</span><p>{x}</p></article>)}</div><div className="closing-actions"><Out id="moodle" className="button-outline">Ir al aula virtual <ArrowRight size={16}/></Out></div><div className="thanks">GRACIAS POR ACOMPAÑARNOS <span>·</span> GRUPO 1</div></div></section>}
 
-export default function App(){const [phase,setPhase]=useState('analisis'),[active,setActive]=useState('inicio'),[present,setPresent]=useState(false);useEffect(()=>{document.title=`${c.titulo} | DDP1109`;const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)setActive(e.target.id)})},{rootMargin:'-32% 0px -58% 0px'});nav.forEach(([,id])=>{let el=document.getElementById(id);if(el)observer.observe(el)});const keys=(e)=>{if(e.key==='Escape')setPresent(false);if(e.key.toLowerCase()==='p'&&!e.ctrlKey&&!e.metaKey)setPresent(v=>!v);if(present&&(e.key==='ArrowDown'||e.key==='ArrowRight')){let i=nav.findIndex(x=>x[1]===active);if(i<nav.length-1)document.getElementById(nav[i+1][1])?.scrollIntoView({behavior:'smooth'})}if(present&&(e.key==='ArrowUp'||e.key==='ArrowLeft')){let i=nav.findIndex(x=>x[1]===active);if(i>0)document.getElementById(nav[i-1][1])?.scrollIntoView({behavior:'smooth'})}};window.addEventListener('keydown',keys);return()=>{observer.disconnect();window.removeEventListener('keydown',keys)}},[active]);return <div className={present?'app presentation-mode':'app'}><a href="#main" className="skip-link">Saltar al contenido</a><Sidebar active={active} setActive={setActive} present={present} setPresent={setPresent}/><main id="main"><Hero activePhase={phase} setActivePhase={setPhase}/><SocializationGuide/><Unit/><Strategies/><Inclusion/><Integration/><Assessment/><Classroom/><Resources/><Closing setPresent={setPresent}/></main><footer className="footer"><span>UNIVERSIDAD DE EL SALVADOR <i/> DDP1109</span><span>DISEÑO INSTRUCCIONAL · CICLO II 2026</span><button onClick={()=>window.scrollTo({top:0,behavior:'smooth'})}>VOLVER AL INICIO ↑</button></footer><AnimatePresence>{present&&<motion.div className="presentation-hint" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:8}}>Modo presentación activo · usa ↑ ↓ para avanzar · P para salir</motion.div>}</AnimatePresence></div>}
+function PresentationControls({active,onNavigate,onExit}){
+ const index=Math.max(0,nav.findIndex(([,id])=>id===active));
+ const previous=nav[index-1];
+ const next=nav[index+1];
+ const current=nav[index];
+ const progress=((index+1)/nav.length)*100;
+ return <div className="deck-controls" aria-label="Controles de presentación">
+  <div className="deck-progress" role="progressbar" aria-label="Progreso de la exposición" aria-valuemin={1} aria-valuemax={nav.length} aria-valuenow={index+1}><span style={{width:`${progress}%`}}/></div>
+  <div className="deck-toolbar">
+   <button className="deck-arrow" onClick={()=>previous&&onNavigate(previous[1])} disabled={!previous} aria-label="Diapositiva anterior"><ArrowLeft size={17}/></button>
+   <div className="deck-current"><small>SECCIÓN {String(index+1).padStart(2,'0')} / {String(nav.length).padStart(2,'0')}</small><b>{current?.[0]}</b><span>← → o ↑ ↓ para avanzar</span></div>
+   <button className="deck-next" onClick={()=>next&&onNavigate(next[1])} disabled={!next}>{next?'Siguiente':'Fin de la exposición'}{next&&<ArrowRight size={16}/>}</button>
+   <button className="deck-exit" onClick={onExit}>Salir <span>Esc</span></button>
+  </div>
+ </div>;
+}
 
+export default function App(){
+ const [phase,setPhase]=useState('analisis');
+ const [active,setActive]=useState('inicio');
+ const [present,setPresent]=useState(false);
+ const [direction,setDirection]=useState(1);
+ const navigate=(id)=>{
+  const from=nav.findIndex(([,key])=>key===active);
+  const to=nav.findIndex(([,key])=>key===id);
+  if(to>=0){setDirection(to>=from?1:-1);setActive(id);}
+ };
+ useEffect(()=>{
+  document.title=`${c.titulo} | DDP1109`;
+  if(present)return;
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)setActive(entry.target.id)}),{rootMargin:'-32% 0px -58% 0px'});
+  nav.forEach(([,id])=>{const element=document.getElementById(id);if(element)observer.observe(element)});
+  return()=>observer.disconnect();
+ },[present]);
+ useEffect(()=>{
+  const keys=(event)=>{
+   if(event.key==='Escape'&&present){setPresent(false);return;}
+   if(event.key.toLowerCase()==='p'&&!event.ctrlKey&&!event.metaKey){setPresent(value=>!value);return;}
+   if(!present)return;
+   const index=nav.findIndex(([,id])=>id===active);
+   if(['ArrowRight','ArrowDown','PageDown'].includes(event.key)&&index<nav.length-1){event.preventDefault();navigate(nav[index+1][1]);}
+   if(['ArrowLeft','ArrowUp','PageUp'].includes(event.key)&&index>0){event.preventDefault();navigate(nav[index-1][1]);}
+  };
+  window.addEventListener('keydown',keys);
+  return()=>window.removeEventListener('keydown',keys);
+ },[active,present]);
+ useEffect(()=>{
+  if(!present){requestAnimationFrame(()=>document.getElementById(active)?.scrollIntoView({behavior:'instant',block:'start'}));}
+ },[present]);
+ const slides={
+  inicio:<Hero activePhase={phase} setActivePhase={setPhase}/>,
+  unidad:<Unit/>,
+  estrategias:<Strategies/>,
+  inclusion:<Inclusion/>,
+  integracion:<Integration/>,
+  evaluacion:<Assessment/>,
+  aula:<Classroom/>,
+  recursos:<Resources/>,
+  cierre:<Closing setPresent={setPresent}/>
+ };
+ return <div className={present?'app presentation-mode':'app'}>
+  <a href="#main" className="skip-link">Saltar al contenido</a>
+  <Sidebar active={active} setActive={setActive} present={present} setPresent={setPresent}/>
+  <main id="main" className={present?'deck-mode':''}>
+   {present?<AnimatePresence mode="wait" initial={false}><motion.div key={active} className="presentation-slide" role="group" aria-roledescription="diapositiva" aria-label={`Sección ${nav.findIndex(([,id])=>id===active)+1} de ${nav.length}: ${nav.find(([label,id])=>id===active)?.[0]||''}`} initial={{opacity:0,x:direction*54}} animate={{opacity:1,x:0}} exit={{opacity:0,x:direction*-54}} transition={{duration:.28,ease:[.22,.68,0,1]}}>{slides[active]||slides.inicio}</motion.div></AnimatePresence>:<><Hero activePhase={phase} setActivePhase={setPhase}/><SocializationGuide/><Unit/><Strategies/><Inclusion/><Integration/><Assessment/><Classroom/><Resources/><Closing setPresent={setPresent}/></>}
+  </main>
+  {!present&&<footer className="footer"><span>UNIVERSIDAD DE EL SALVADOR <i/> DDP1109</span><span>DISEÑO INSTRUCCIONAL · CICLO II 2026</span><button onClick={()=>window.scrollTo({top:0,behavior:'smooth'})}>VOLVER AL INICIO ↑</button></footer>}
+  {present&&<PresentationControls active={active} onNavigate={navigate} onExit={()=>setPresent(false)}/>}
+ </div>;
+}
