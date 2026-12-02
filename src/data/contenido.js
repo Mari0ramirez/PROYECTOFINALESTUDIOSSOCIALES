@@ -11,6 +11,18 @@ export const contenido = {
     'Analizar situaciones de riesgo ambiental y seleccionar decisiones responsables para la protección individual, familiar y comunitaria.',
     'Valorar la importancia de la organización y participación ciudadana para fortalecer la cultura de prevención y reducir los efectos de los riesgos ambientales.'
   ],
+  temas: [
+    { titulo:'Amenazas naturales en El Salvador', detalle:'Sismos, volcanes, lluvias intensas, inundaciones, deslizamientos y tsunamis. El caso de la tormenta Stan y la erupción del Ilamatepec en 2005 ayuda a reconocer amenazas que pueden coincidir.' },
+    { titulo:'Vulnerabilidad física y social', detalle:'La ubicación, los materiales de una vivienda, el acceso a servicios y las posibilidades de recuperación influyen en cuánto daño puede causar una amenaza.' },
+    { titulo:'Cómo se construye el riesgo', detalle:'Analizamos la amenaza junto con las personas, bienes y condiciones vulnerables expuestas. El mismo fenómeno puede tener efectos distintos en cada comunidad.' },
+    { titulo:'Prevención antes, durante y después', detalle:'Antes: identificar zonas y rutas seguras y preparar un plan. Durante: atender alertas e indicaciones oficiales. Después: valorar daños y organizar la recuperación.' },
+    { titulo:'Mitigación y participación ciudadana', detalle:'Reducir daños incluye cuidar drenajes y vegetación, reconocer zonas seguras, hacer simulacros y colaborar en la organización y comunicación comunitaria.' }
+  ],
+  consignas: [
+    { momento:'Explora el escenario', herramienta:'ThingLink · caso 360°', instruccion:'Identifica dos amenazas y una condición de vulnerabilidad. Después, propone una medida de prevención para la comunidad.', evidencia:'Respuestas de análisis; puedes consultar la alternativa textual del recorrido.' },
+    { momento:'Resuelve el reto', herramienta:'Reto ambiental · SCORM', instruccion:'Lee cada una de las diez situaciones, elige la acción que reduce el riesgo y revisa la retroalimentación para reconocer qué conviene reforzar.', evidencia:'Respuestas y resultado registrados en la actividad.' },
+    { momento:'Aplica lo aprendido', herramienta:'Misión: Salvar nuestra comunidad · Educaplay', instruccion:'Completa el juego, entrega una captura legible de tu resultado y escribe una acción concreta que aplicarías en tu hogar o comunidad.', evidencia:'Tarea calificada con rúbrica de 10 puntos: juego (3), conocimientos (3), evidencia (2) y reflexión (2).' }
+  ],
   enlaces: {
     moodle: 'https://proyectofinal-ciudadaniayvalores.moodlecloud.com/course/view.php?id=9',
     thinglink: 'https://www.thinglink.com/view/scene/2180874060148245348', eco: 'https://gemini.google.com/gem/8c1a98e70c48?usp=sharing',
