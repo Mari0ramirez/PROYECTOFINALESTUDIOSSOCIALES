@@ -88,3 +88,4 @@ export const contenido = {
     { titulo:'Libro de Estudios Sociales, pp. 37–42', detalle:'Caso del volcán Ilamatepec, amenazas naturales, vulnerabilidad, riesgo, prevención y mitigación.' }
   ]
 };
+
